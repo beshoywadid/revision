@@ -3,181 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Image Enhancement - Interactive</title>
+<title>Interactive DIP Exam</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-.accordion-content {
-    transition: max-height 0.4s ease, padding 0.4s ease;
-    overflow: hidden;
-}
-.tooltip {
-    position: relative;
-    display: inline-block;
-    cursor: pointer;
-}
-.tooltip .tooltiptext {
-    visibility: hidden;
-    width: max-content;
-    background-color: #333;
-    color: #fff;
-    text-align: center;
-    border-radius: 4px;
-    padding: 4px 8px;
-    position: absolute;
-    z-index: 10;
-    bottom: 125%;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-.tooltip:hover .tooltiptext {
-    visibility: visible;
-    opacity: 1;
-}
+  .question-box { transition: all 0.3s ease; }
+  .correct { color: #16a34a; font-weight: bold; }
+  .incorrect { color: #dc2626; font-weight: bold; }
+  textarea { resize: none; }
 </style>
 </head>
-<body class="bg-gradient-to-b from-gray-50 to-gray-100 font-sans text-gray-900">
+<body class="bg-gray-900 text-gray-100 font-sans p-6">
 
-<header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 text-center shadow-lg">
-    <h1 class="text-3xl font-bold">Image Enhancement - Chapter 3</h1>
-    <p class="mt-1 text-lg">Digital Image Processing - Interactive Notes</p>
+<header class="text-center mb-6">
+  <h1 class="text-3xl font-bold text-yellow-400">Digital Image Processing - Exam</h1>
+  <p class="text-gray-300">Interactive Exam Practice</p>
 </header>
 
-<main class="max-w-5xl mx-auto p-6 space-y-6">
+<main class="space-y-8 max-w-4xl mx-auto">
 
-    <!-- Accordion Section -->
-    <section>
-        <h2 class="text-2xl font-semibold mb-4 text-indigo-700">Lecture Sections</h2>
-        <div id="accordion" class="space-y-3">
+  <!-- Q1: Define -->
+  <section class="question-box p-4 bg-gray-800 rounded shadow-lg">
+    <h2 class="text-xl font-semibold text-blue-400 mb-2">Q1. Define:</h2>
+    <ul class="space-y-3">
+      <li>
+        <p>Image Acquisition:</p>
+        <textarea id="define1" rows="2" class="w-full p-2 rounded bg-gray-700 text-gray-100"></textarea>
+      </li>
+      <li>
+        <p>Histogram Matching:</p>
+        <textarea id="define2" rows="2" class="w-full p-2 rounded bg-gray-700 text-gray-100"></textarea>
+      </li>
+      <li>
+        <p>Gamma Transformation:</p>
+        <textarea id="define3" rows="2" class="w-full p-2 rounded bg-gray-700 text-gray-100"></textarea>
+      </li>
+      <li>
+        <p>Negative Filter:</p>
+        <textarea id="define4" rows="2" class="w-full p-2 rounded bg-gray-700 text-gray-100"></textarea>
+      </li>
+      <li>
+        <p>Histogram Equalization:</p>
+        <textarea id="define5" rows="2" class="w-full p-2 rounded bg-gray-700 text-gray-100"></textarea>
+      </li>
+    </ul>
+    <button onclick="alert('Write your answers and submit to teacher. Open-ended questions cannot be auto-graded.')" class="mt-3 px-4 py-2 bg-yellow-400 text-gray-900 rounded font-semibold">Submit</button>
+  </section>
 
-            <!-- Introduction -->
-            <div class="border border-gray-300 rounded shadow-sm">
-                <button class="w-full text-left p-4 bg-indigo-100 hover:bg-indigo-200 font-medium accordion-button">
-                    Introduction
-                </button>
-                <div class="accordion-content max-h-0 p-0 bg-white space-y-2">
-                    <p><span class="font-semibold">Image Enhancement:</span> Process of making images more useful.</p>
-                    <ul class="list-disc ml-5">
-                        <li>Highlighting interesting detail in images</li>
-                        <li>Removing noise from images</li>
-                        <li>Making images more visually appealing</li>
-                    </ul>
-                </div>
-            </div>
+  <!-- Q2: Discuss -->
+  <section class="question-box p-4 bg-gray-800 rounded shadow-lg">
+    <h2 class="text-xl font-semibold text-blue-400 mb-2">Q2. Discuss:</h2>
+    <ul class="space-y-3">
+      <li>
+        <p>The log transformation maps a narrow range of low input grey level values into a wider range of output values (bright images)?</p>
+        <textarea id="discuss1" rows="3" class="w-full p-2 rounded bg-gray-700 text-gray-100"></textarea>
+      </li>
+      <li>
+        <p>‘Linear transform is completely reversible’ Discuss.</p>
+        <textarea id="discuss2" rows="3" class="w-full p-2 rounded bg-gray-700 text-gray-100"></textarea>
+      </li>
+    </ul>
+    <button onclick="alert('Write your answers and submit to teacher. Open-ended questions cannot be auto-graded.')" class="mt-3 px-4 py-2 bg-yellow-400 text-gray-900 rounded font-semibold">Submit</button>
+  </section>
 
-            <!-- Types & Techniques -->
-            <div class="border border-gray-300 rounded shadow-sm">
-                <button class="w-full text-left p-4 bg-indigo-100 hover:bg-indigo-200 font-medium accordion-button">
-                    Types & Techniques
-                </button>
-                <div class="accordion-content max-h-0 p-0 bg-white space-y-2">
-                    <p>Techniques of image enhancement:</p>
-                    <ul class="list-disc ml-5">
-                        <li>Spatial Domain</li>
-                        <li>Histogram Matching</li>
-                        <li>Piece-wise Linear</li>
-                        <li>Frequency Domain</li>
-                        <li>Combination of domains</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Piece-wise Linear Transformation -->
-            <div class="border border-gray-300 rounded shadow-sm">
-                <button class="w-full text-left p-4 bg-indigo-100 hover:bg-indigo-200 font-medium accordion-button">
-                    Piece-wise Linear Transformation
-                </button>
-                <div class="accordion-content max-h-0 p-0 bg-white space-y-2">
-                    <p>Used for enhancing <span class="tooltip">low contrast images<span class="tooltiptext">Caused by weak illumination, small dynamic range, or wrong lens setting</span></span>.</p>
-                    <ul class="list-disc ml-5">
-                        <li>Contrast Stretching (Linear, Min-Max, Percentile, Thresholding)</li>
-                        <li>Intensity Level Slicing (Highlight specific intensity ranges)</li>
-                        <li>Bit-plane Slicing (Highlight certain bits of pixels)</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Histogram Processing -->
-            <div class="border border-gray-300 rounded shadow-sm">
-                <button class="w-full text-left p-4 bg-indigo-100 hover:bg-indigo-200 font-medium accordion-button">
-                    Histogram Processing
-                </button>
-                <div class="accordion-content max-h-0 p-0 bg-white space-y-2">
-                    <p>Graph showing number of pixels at each gray level (0 to L-1)</p>
-                    <ul class="list-disc ml-5">
-                        <li>Histogram Equalization: enhance contrast locally</li>
-                        <li>Histogram Matching: adjust image to match a specified histogram</li>
-                        <li>Local Enhancements</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Spatial Filtering -->
-            <div class="border border-gray-300 rounded shadow-sm">
-                <button class="w-full text-left p-4 bg-indigo-100 hover:bg-indigo-200 font-medium accordion-button">
-                    Spatial Filtering
-                </button>
-                <div class="accordion-content max-h-0 p-0 bg-white space-y-2">
-                    <p>Modify pixel values based on neighbors.</p>
-                    <ul class="list-disc ml-5">
-                        <li>Neighborhood size and predefined operation</li>
-                        <li>Linear Filters: Low-pass (smoothing), High-pass (sharpening)</li>
-                        <li>Non-linear Filters: Median, Min, Max (order-statistic)</li>
-                        <li>Mask borders: ignore edges or pad with zeros</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Smoothing Filters -->
-            <div class="border border-gray-300 rounded shadow-sm">
-                <button class="w-full text-left p-4 bg-indigo-100 hover:bg-indigo-200 font-medium accordion-button">
-                    Smoothing Filters
-                </button>
-                <div class="accordion-content max-h-0 p-0 bg-white space-y-2">
-                    <ul class="list-disc ml-5">
-                        <li>Blurring for preprocessing or noise reduction</li>
-                        <li>Box filter (equal weights), Weighted Average (different weights)</li>
-                        <li>Reduce small details while smoothing noise</li>
-                        <li>Median filter effective for salt-and-pepper noise</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Sharpening Filters -->
-            <div class="border border-gray-300 rounded shadow-sm">
-                <button class="w-full text-left p-4 bg-indigo-100 hover:bg-indigo-200 font-medium accordion-button">
-                    Sharpening Filters
-                </button>
-                <div class="accordion-content max-h-0 p-0 bg-white space-y-2">
-                    <ul class="list-disc ml-5">
-                        <li>High-pass filters highlight edges</li>
-                        <li>Second derivative (Laplacian) used for fine detail enhancement</li>
-                        <li>Sobel Operators for edge detection</li>
-                        <li>High-boost and Unsharp Mask for sharpening</li>
-                        <li>Successful enhancement often combines multiple techniques</li>
-                    </ul>
-                </div>
-            </div>
-
+  <!-- Q3: True/False -->
+  <section class="question-box p-4 bg-gray-800 rounded shadow-lg">
+    <h2 class="text-xl font-semibold text-blue-400 mb-2">Q3. True / False</h2>
+    <ul class="space-y-3">
+      <li>
+        Display in one value (white) all the values in the range of interest and in another (black) all other intensities is intensity slicing.
+        <div class="flex gap-3 mt-1">
+          <button onclick="checkTF(this,true)" class="px-4 py-2 bg-blue-600 rounded">True</button>
+          <button onclick="checkTF(this,false)" class="px-4 py-2 bg-gray-700 rounded">False</button>
         </div>
-    </section>
+        <span class="result"></span>
+      </li>
+      <li>
+        Higher-order bits usually contain most of the significant visual information.
+        <div class="flex gap-3 mt-1">
+          <button onclick="checkTF(this,true)" class="px-4 py-2 bg-blue-600 rounded">True</button>
+          <button onclick="checkTF(this,false)" class="px-4 py-2 bg-gray-700 rounded">False</button>
+        </div>
+        <span class="result"></span>
+      </li>
+      <li>
+        Image enhancement is the process of making images more useful.
+        <div class="flex gap-3 mt-1">
+          <button onclick="checkTF(this,true)" class="px-4 py-2 bg-blue-600 rounded">True</button>
+          <button onclick="checkTF(this,false)" class="px-4 py-2 bg-gray-700 rounded">False</button>
+        </div>
+        <span class="result"></span>
+      </li>
+      <li>
+        Isolating particular bits of the pixel values in an image we can highlight interesting aspects of that image.
+        <div class="flex gap-3 mt-1">
+          <button onclick="checkTF(this,true)" class="px-4 py-2 bg-blue-600 rounded">True</button>
+          <button onclick="checkTF(this,false)" class="px-4 py-2 bg-gray-700 rounded">False</button>
+        </div>
+        <span class="result"></span>
+      </li>
+      <li>
+        Smoothing filters are used for blurring and for noise reduction.
+        <div class="flex gap-3 mt-1">
+          <button onclick="checkTF(this,true)" class="px-4 py-2 bg-blue-600 rounded">True</button>
+          <button onclick="checkTF(this,false)" class="px-4 py-2 bg-gray-700 rounded">False</button>
+        </div>
+        <span class="result"></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Q4: Multiple Choice -->
+  <section class="question-box p-4 bg-gray-800 rounded shadow-lg">
+    <h2 class="text-xl font-semibold text-blue-400 mb-2">Q4. Multiple Choice</h2>
+    <ul class="space-y-3">
+      <li>
+        This filter is called:
+        <div class="flex flex-col gap-2 mt-1">
+          <button onclick="checkMC(this,'a')" class="px-4 py-2 bg-gray-700 rounded">a) Contrast Stretching</button>
+          <button onclick="checkMC(this,'b')" class="px-4 py-2 bg-gray-700 rounded">b) Histogram Stretching</button>
+          <button onclick="checkMC(this,'c')" class="px-4 py-2 bg-gray-700 rounded">c) Image Stretching</button>
+        </div>
+        <span class="result"></span>
+      </li>
+      <li>
+        Image blurring depends on:
+        <div class="flex flex-col gap-2 mt-1">
+          <button onclick="checkMC(this,'a')" class="px-4 py-2 bg-gray-700 rounded">a) Derivative</button>
+          <button onclick="checkMC(this,'b')" class="px-4 py-2 bg-gray-700 rounded">b) Multiplication</button>
+          <button onclick="checkMC(this,'c')" class="px-4 py-2 bg-gray-700 rounded">c) Averaging</button>
+        </div>
+        <span class="result"></span>
+      </li>
+      <li>
+        Isolating particular bits of the pixel values in an image is:
+        <div class="flex flex-col gap-2 mt-1">
+          <button onclick="checkMC(this,'a')" class="px-4 py-2 bg-gray-700 rounded">a) Bit plane slicing</button>
+          <button onclick="checkMC(this,'b')" class="px-4 py-2 bg-gray-700 rounded">b) Gamma correction</button>
+          <button onclick="checkMC(this,'c')" class="px-4 py-2 bg-gray-700 rounded">c) Power law transformation</button>
+        </div>
+        <span class="result"></span>
+      </li>
+      <li>
+        Brightness does not depend on its intensity:
+        <div class="flex flex-col gap-2 mt-1">
+          <button onclick="checkMC(this,'a')" class="px-4 py-2 bg-gray-700 rounded">a) Simultaneous contrast</button>
+          <button onclick="checkMC(this,'b')" class="px-4 py-2 bg-gray-700 rounded">b) Bit plane slicing</button>
+          <button onclick="checkMC(this,'c')" class="px-4 py-2 bg-gray-700 rounded">c) Optical illusion</button>
+        </div>
+        <span class="result"></span>
+      </li>
+    </ul>
+  </section>
 
 </main>
 
 <script>
-document.querySelectorAll('.accordion-button').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const content = btn.nextElementSibling;
-        if(content.classList.contains('hidden')) {
-            content.classList.remove('hidden');
-            content.style.maxHeight = content.scrollHeight + "px"; // expand to full
-        } else {
-            content.style.maxHeight = "0px";
-            setTimeout(() => content.classList.add('hidden'), 300); // hide after animation
-        }
-    });
-});
+  // True/False answers
+  const tfAnswers = [true,true,true,true,true]; // ترتيب الأسئلة Q3
+  function checkTF(btn, choice){
+    const parent = btn.closest('li');
+    const idx = Array.from(parent.parentNode.children).indexOf(parent);
+    const resultSpan = parent.querySelector('.result');
+    if(choice === tfAnswers[idx]){
+      resultSpan.textContent = '✅ Correct!';
+      resultSpan.classList.add('correct');
+      resultSpan.classList.remove('incorrect');
+    } else {
+      resultSpan.textContent = '❌ Incorrect!';
+      resultSpan.classList.add('incorrect');
+      resultSpan.classList.remove('correct');
+    }
+  }
+
+  // MCQ answers
+  const mcAnswers = ['a','c','a','a']; // ترتيب أسئلة Q4
+  function checkMC(btn, choice){
+    const parent = btn.closest('li');
+    const idx = Array.from(parent.parentNode.children).indexOf(parent);
+    const resultSpan = parent.querySelector('.result');
+    if(choice === mcAnswers[idx]){
+      resultSpan.textContent = '✅ Correct!';
+      resultSpan.classList.add('correct');
+      resultSpan.classList.remove('incorrect');
+    } else {
+      resultSpan.textContent = '❌ Incorrect!';
+      resultSpan.classList.add('incorrect');
+      resultSpan.classList.remove('correct');
+    }
+  }
 </script>
 
 </body>
